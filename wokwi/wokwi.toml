@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = '../firmware/build/mini-FDR.bin'
+elf = '../firmware/build/mini-FDR.elf'
