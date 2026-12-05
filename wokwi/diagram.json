@@ -2,6 +2,30 @@
   "version": 1,
   "author": "Anonymous maker",
   "editor": "wokwi",
-  "parts": [ { "id": "esp", "type": "board-esp32-devkit-c-v4", "attrs": { "builder": "esp-idf" } } ],
-  "connections": [ [ "esp:TX", "$serialMonitor:RX", "" ], [ "esp:RX", "$serialMonitor:TX", "" ] ]
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": { "builder": "esp-idf" }
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu1",
+      "top": 41.38,
+      "left": 156.52,
+      "rotate": 270,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "imu1:VCC", "red", [ "h-4.61", "v-57.6", "h153.6" ] ],
+    [ "esp:22", "imu1:SCL", "green", [ "h33.64", "v9.6" ] ],
+    [ "esp:21", "imu1:SDA", "green", [ "h43.24", "v-9.6" ] ],
+    [ "imu1:GND", "esp:GND.2", "black", [ "h-28.8", "v-19.28" ] ]
+  ],
+  "dependencies": {}
 }

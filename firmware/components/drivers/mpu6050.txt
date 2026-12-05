@@ -1,0 +1,11 @@
+1- De base en sleep mode apres la mise sous tension
+
+2- Gyroscope self-test. (Test)
+    Pour realiser les test il faut lire sur les registres (13[4-0] = XG_TEST, 14[4-0] = Y_TEST ,15[4-0]Z_TEST) en fonction de la valeur
+    0 ou !=0 On obtient le calcul pour trouver FT[Xg], FT[Yg], FT[Zg]. Une fois ses valeurs obtenue on sort du mode veille,
+    on regle la precision a 250 degres par seconde (valeur minimal sur MPU6050). On met le bit de self-test (ST) a 1 puis on mesure
+    X_G, Y_G, et Z_G on met le ST a 0 et on mesure de nouveau. Et pour chaque axe on fait le calcul suivant
+    
+    on lance une lecture
+    a) Sortir du mode veille.
+    b) Il y'a dans 
